@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>നല്ല മീൻ | Fresh Fish Guruvayoor</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f2f9fc; color: #12344d; }
+  header { background: #0b6fa4; color: white; text-align: center; padding: 28px 16px; }
+  header h1 { font-size: 3.2rem; font-weight: 900; letter-spacing: 1px; }
+  header p { margin-top: 8px; font-size: 1.1rem; }
+  .info { text-align: center; padding: 16px; background: #dff1f9; font-size: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 20px; max-width: 1000px; margin: auto; }
+  .card { background: white; border-radius: 14px; padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .card .emoji { font-size: 3rem; }
+  .card h3 { margin: 8px 0 4px; }
+  .price { color: #0b6fa4; font-weight: bold; margin-bottom: 10px; }
+  select { width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #9ec9de; border-radius: 10px; font-size: 1rem; background: white; }
+  .total { font-weight: bold; margin-bottom: 10px; min-height: 1.4em; }
+  .btn { display: inline-block; background: #25d366; color: white; border: none; cursor: pointer; padding: 10px 16px; border-radius: 24px; font-weight: bold; font-size: 1rem; }
+  .address { max-width: 1000px; margin: 0 auto; padding: 0 20px 10px; text-align: center; }
+  .address input { width: 100%; max-width: 500px; padding: 12px; border: 1px solid #9ec9de; border-radius: 10px; font-size: 1rem; }
+  .delivery { max-width: 1000px; margin: 10px auto 30px; padding: 0 20px; text-align: center; line-height: 1.7; }
+  footer { background: #12344d; color: white; text-align: center; padding: 18px; }
+  footer a { color: #7fe3a3; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>നല്ല മീൻ</h1>
+  <p>ഫ്രഷ് മീൻ, വീട്ടുപടിക്കൽ | Guruvayoor</p>
+</header>
+
+<div class="info">ഇന്നത്തെ വില (Today's price) - ഓരോ ദിവസവും മാറും</div>
+
+<div class="address">
+  <p style="margin:14px 0 8px;">നിങ്ങളുടെ പേരും ഡെലിവറി അഡ്രസും ഇവിടെ എഴുതൂ:</p>
+  <input type="text" id="addr" placeholder="പേര്, സ്ഥലം, ലാൻഡ്മാർക്ക്">
+</div>
+
+<section class="grid" id="grid"></section>
+
+<section class="delivery">
+  <h2>ഡെലിവറി</h2>
+  <p>ഗുരുവായൂരും പരിസര പ്രദേശങ്ങളിലും ഡെലിവറി ഉണ്ട്.<br>
+  രാവിലെ 6 മുതൽ 10 വരെ.<br>
+  പേയ്മെന്റ്: ക്യാഷ് ഓൺ ഡെലിവറി അല്ലെങ്കിൽ Google Pay.</p>
+</section>
+
+<footer>
+  <p>നല്ല മീൻ, ഗുരുവായൂർ</p>
+  <p>WhatsApp: <a href="https://wa.me/918086064344">80860 64344</a></p>
+</footer>
+
+<script>
+  var PHONE = "918086064344";
+
+  // To change a price or add a fish, edit this list.
+  // Each line: name, English name, price per kg, emoji
+  var fishes = [
+    { name: "ചാള", en: "Sardine", price: 160, emoji: "🐟" },
+    { name: "അയല", en: "Mackerel", price: 220, emoji: "🐟" },
+    { name: "നെയ്മീൻ", en: "Kingfish", price: 900, emoji: "🐠" },
+    { name: "ചെമ്മീൻ", en: "Prawns", price: 550, emoji: "🦐" },
+    { name: "കരിമീൻ", en: "Pearl spot", price: 600, emoji: "🐟" },
+    { name: "ചൂര", en: "Tuna", price: 320, emoji: "🐠" }
+  ];
+
+  var weights = [
+    { v: 0.5, label: "അര കിലോ (0.5 kg)" },
+    { v: 1, label: "1 കിലോ" },
+    { v: 1.5, label: "ഒന്നര കിലോ (1.5 kg)" },
+    { v: 2, label: "2 കിലോ" },
+    { v: 3, label: "3 കിലോ" },
+    { v: 5, label: "5 കിലോ" }
+  ];
+
+  var grid = document.getElementById("grid");
+
+  fishes.forEach(function (f, i) {
+    var opts = weights.map(function (w) {
+      return '<option value="' + w.v + '"' + (w.v === 1 ? ' selected' : '') + '>' + w.label + '</option>';
+    }).join("");
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="emoji">' + f.emoji + '</div>' +
+      '<h3>' + f.name + ' (' + f.en + ')</h3>' +
+      '<div class="price">₹' + f.price + ' / kg</div>' +
+      '<select id="w' + i + '">' + opts + '</select>' +
+      '<div class="total" id="t' + i + '"></div>' +
+      '<button class="btn" onclick="order(' + i + ')">WhatsApp-ൽ ഓർഡർ ചെയ്യൂ</button>';
+    grid.appendChild(card);
+    var sel = card.querySelector("select");
+    sel.addEventListener("change", function () { showTotal(i); });
+    showTotal(i);
+  });
+
+  function showTotal(i) {
+    var kg = parseFloat(document.getElementById("w" + i).value);
+    document.getElementById("t" + i).textContent = "ആകെ: ₹" + Math.round(kg * fishes[i].price);
+  }
+
+  function order(i) {
+    var f = fishes[i];
+    var sel = document.getElementById("w" + i);
+    var kg = parseFloat(sel.value);
+    var total = Math.round(kg * f.price);
+    var addr = document.getElementById("addr").value.trim();
+    var msg = "ഹലോ, എനിക്ക് " + kg + " കിലോ " + f.name + " (" + f.en + ") വേണം. ആകെ ₹" + total + ".";
+    if (addr) { msg += " പേര്/അഡ്രസ്: " + addr; }
+    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+</script>
+
+</body>
+</html>

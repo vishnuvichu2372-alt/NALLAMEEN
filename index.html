@@ -6,55 +6,54 @@
 <title>നല്ല മീൻ | Fresh Fish Guruvayoor</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Noto Sans Malayalam', sans-serif; background: #06182b; color: #eaf6ff; overflow-x: hidden; }
-  .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: linear-gradient(180deg, #06182b 0%, #0a3a52 100%); overflow: hidden; }
-  .hero h1 { font-size: clamp(48px, 12vw, 96px); color: #f5c451; animation: fadeUp 1.2s ease both; }
-  .hero p { font-size: clamp(18px, 4vw, 28px); margin: 12px 0 28px; animation: fadeUp 1.2s .3s ease both; }
-  .btn { display: inline-block; background: #f5c451; color: #06182b; font-weight: 700; padding: 16px 32px; border-radius: 40px; text-decoration: none; font-size: 18px; animation: pulse 2s infinite; }
-  .bubble { position: absolute; bottom: -40px; border-radius: 50%; background: rgba(255,255,255,.15); animation: rise linear infinite; }
-  .wave { position: absolute; bottom: 0; left: 0; width: 200%; height: 90px; background: repeating-linear-gradient(90deg, rgba(20,160,180,.35) 0 120px, rgba(20,160,180,.15) 120px 240px); border-radius: 50% 50% 0 0; animation: slide 8s linear infinite; }
-  section { padding: 56px 20px; max-width: 1100px; margin: 0 auto; }
-  h2 { text-align: center; color: #f5c451; font-size: 30px; margin-bottom: 8px; }
-  .date { text-align: center; opacity: .7; margin-bottom: 28px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-  .card { background: #0c2a44; border-radius: 20px; overflow: hidden; border: 1px solid rgba(245,196,81,.2); opacity: 0; transform: translateY(40px); transition: all .7s ease; }
-  .card.show { opacity: 1; transform: none; }
-  .card:hover { box-shadow: 0 0 28px rgba(245,196,81,.35); }
-  .card .img { height: 190px; overflow: hidden; }
-  .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-  .card:hover img { transform: scale(1.1); }
-  .card .info { padding: 16px; display: flex; justify-content: space-between; align-items: center; }
-  .card .name { font-size: 22px; font-weight: 700; }
-  .card .price { color: #f5c451; font-size: 20px; font-weight: 700; }
-  .qty { display: block; width: calc(100% - 32px); margin: 0 16px 16px; }
-  .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: center; }
-  .info-strip div { background: #0c2a44; padding: 20px; border-radius: 16px; }
-  form { display: grid; gap: 14px; max-width: 520px; margin: 0 auto; }
-  input, textarea, select { padding: 14px; border-radius: 12px; border: none; font-size: 16px; font-family: inherit; }
-  .clean { display: flex; align-items: center; gap: 12px; background: #0c2a44; padding: 14px; border-radius: 12px; cursor: pointer; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans Malayalam', sans-serif; background: #f3f5f2; color: #222; padding-bottom: 84px; }
+  header { background: #2e7d32; padding: 18px 16px 20px; position: sticky; top: 0; z-index: 10; }
+  header h1 { color: #fff; font-size: 28px; }
+  header p { color: #d8f0d9; font-size: 15px; margin: 2px 0 12px; }
+  #search { width: 100%; padding: 14px 16px; border-radius: 10px; border: none; font-size: 16px; font-family: inherit; }
+  section { padding: 24px 16px; max-width: 1100px; margin: 0 auto; }
+  h2 { font-size: 22px; margin-bottom: 4px; color: #1b1b1b; }
+  .date { color: #777; margin-bottom: 16px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .card .img { height: 200px; overflow: hidden; background: #cfe8ef; }
+  .card img { width: 100%; height: 100%; object-fit: cover; }
+  .card .info { padding: 14px 14px 8px; }
+  .card .name { font-size: 20px; font-weight: 700; display: block; }
+  .card .price { color: #2e7d32; font-size: 20px; font-weight: 700; display: block; margin-top: 4px; }
+  .card .out { color: #d32f2f; font-size: 16px; font-weight: 700; display: block; margin-top: 4px; }
+  .qty { display: block; width: calc(100% - 28px); margin: 6px 14px 14px; border: 2px solid #2e7d32 !important; color: #2e7d32; font-weight: 700; background: #fff; }
+  .none { text-align: center; color: #777; padding: 24px; display: none; }
+  .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .info-strip div { background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.1); text-align: center; }
+  form { display: grid; gap: 12px; max-width: 520px; margin: 14px auto 0; }
+  input, textarea, select { padding: 14px; border-radius: 10px; border: 1px solid #ccd3cc; font-size: 16px; font-family: inherit; background: #fff; }
+  .clean { display: flex; align-items: center; gap: 12px; background: #fff; padding: 14px; border-radius: 10px; border: 1px solid #ccd3cc; cursor: pointer; }
   .clean input { width: 22px; height: 22px; padding: 0; }
-  #summary { background: #0c2a44; padding: 16px; border-radius: 12px; white-space: pre-line; line-height: 1.7; }
-  button { background: #25d366; color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; }
-  footer { text-align: center; padding: 32px; opacity: .8; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
-  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(245,196,81,.6); } 50% { box-shadow: 0 0 0 16px rgba(245,196,81,0); } }
-  @keyframes rise { to { transform: translateY(-110vh); opacity: 0; } }
-  @keyframes slide { to { transform: translateX(-50%); } }
+  #summary { background: #fff; padding: 16px; border-radius: 10px; white-space: pre-line; line-height: 1.7; border: 1px solid #ccd3cc; }
+  button { background: #2e7d32; color: #fff; border: none; padding: 16px; border-radius: 10px; font-size: 18px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  footer { text-align: center; padding: 24px; color: #555; }
+  footer a { color: #2e7d32; font-weight: 700; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; box-shadow: 0 -2px 8px rgba(0,0,0,.15); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
+  .bar .t { font-size: 14px; color: #666; }
+  .bar .a { font-size: 22px; font-weight: 700; color: #2e7d32; }
+  .bar a { background: #2e7d32; color: #fff; text-decoration: none; padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 17px; }
 </style>
 </head>
 <body>
 
-<div class="hero" id="hero">
+<header>
   <h1>നല്ല മീൻ</h1>
   <p>ഫ്രഷ് മീൻ, വീട്ടുപടിക്കൽ | ഗുരുവായൂർ</p>
-  <a class="btn" href="#grid">ഓർഡർ ചെയ്യൂ</a>
-  <div class="wave"></div>
-</div>
+  <input id="search" type="search" placeholder="മീനിന്റെ പേര് തിരയൂ">
+</header>
 
 <section>
   <h2>ഇന്നത്തെ വില</h2>
   <p class="date" id="priceDate"></p>
   <div class="grid" id="grid"></div>
+  <p class="none" id="none">ആ പേരിൽ മീൻ ഇല്ല</p>
 </section>
 
 <section>
@@ -66,7 +65,7 @@
   </div>
 </section>
 
-<section>
+<section id="orderSec">
   <h2>നിങ്ങളുടെ ഓർഡർ</h2>
   <form id="orderForm">
     <div id="summary">മുകളിൽ മീനും അളവും തിരഞ്ഞെടുക്കൂ</div>
@@ -78,7 +77,12 @@
   </form>
 </section>
 
-<footer>നല്ല മീൻ, ഗുരുവായൂർ<br>WhatsApp: <a style="color:#f5c451" href="https://wa.me/918086064344">80860 64344</a></footer>
+<footer>നല്ല മീൻ, ഗുരുവായൂർ<br>WhatsApp: <a href="https://wa.me/918086064344">80860 64344</a></footer>
+
+<div class="bar">
+  <div><div class="t">ആകെ</div><div class="a" id="barTotal">₹0</div></div>
+  <a href="#orderSec">ഓർഡർ ചെയ്യൂ</a>
+</div>
 
 <script src="prices.js"></script>
 <script>
@@ -98,21 +102,33 @@
   const grid = document.getElementById('grid');
   FISH.forEach(f => {
     const p = PRICES[f.key];
-    const priceText = p > 0 ? '₹' + p + ' / കിലോ' : 'സ്റ്റോക്ക് ഇല്ല';
     const card = document.createElement('div');
     card.className = 'card';
+    card.dataset.name = f.name;
     card.innerHTML = '<div class="img"><img src="' + f.img + '" alt="' + f.name + '"></div>' +
-      '<div class="info"><span class="name">' + f.name + '</span><span class="price">' + priceText + '</span></div>';
+      '<div class="info"><span class="name">' + f.name + '</span>' +
+      (p > 0 ? '<span class="price">₹' + p + ' / കിലോ</span>' : '<span class="out">സ്റ്റോക്ക് ഇല്ല</span>') + '</div>';
     if (p > 0) {
       const sel = document.createElement('select');
       sel.className = 'qty';
       sel.id = 'q-' + f.key;
-      sel.add(new Option('അളവ് തിരഞ്ഞെടുക്കൂ', 0));
+      sel.add(new Option('ചേർക്കൂ: അളവ് തിരഞ്ഞെടുക്കൂ', 0));
       QTY.forEach(q => sel.add(new Option(q === 0.5 ? '500 ഗ്രാം' : q + ' കിലോ', q)));
       sel.onchange = update;
       card.appendChild(sel);
     }
     grid.appendChild(card);
+  });
+
+  document.getElementById('search').addEventListener('input', e => {
+    const t = e.target.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('.card').forEach(c => {
+      const ok = c.dataset.name.toLowerCase().includes(t);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    document.getElementById('none').style.display = shown ? 'none' : 'block';
   });
 
   document.getElementById('cleaning').onchange = update;
@@ -141,22 +157,9 @@
     document.getElementById('summary').textContent = o.lines.length
       ? o.lines.join('\n') + '\nആകെ: ₹' + o.total
       : 'മുകളിൽ മീനും അളവും തിരഞ്ഞെടുക്കൂ';
+    document.getElementById('barTotal').textContent = '₹' + o.total;
   }
   update();
-
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.card').forEach(c => io.observe(c));
-
-  const hero = document.getElementById('hero');
-  for (let i = 0; i < 14; i++) {
-    const b = document.createElement('span');
-    b.className = 'bubble';
-    const s = 8 + Math.random() * 22;
-    b.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + Math.random() * 100 + '%;animation-duration:' + (6 + Math.random() * 8) + 's;animation-delay:' + Math.random() * 6 + 's';
-    hero.appendChild(b);
-  }
 
   document.getElementById('orderForm').addEventListener('submit', e => {
     e.preventDefault();

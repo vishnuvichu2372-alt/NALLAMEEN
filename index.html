@@ -5,115 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>നല്ല മീൻ | Fresh Fish Guruvayoor</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, sans-serif; background: #f2f9fc; color: #12344d; }
-  header { background: #0b6fa4; color: white; text-align: center; padding: 28px 16px; }
-  header h1 { font-size: 3.2rem; font-weight: 900; letter-spacing: 1px; }
-  header p { margin-top: 8px; font-size: 1.1rem; }
-  .info { text-align: center; padding: 16px; background: #dff1f9; font-size: 1rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 20px; max-width: 1000px; margin: auto; }
-  .card { background: white; border-radius: 14px; padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-  .card .emoji { font-size: 3rem; }
-  .card h3 { margin: 8px 0 4px; }
-  .price { color: #0b6fa4; font-weight: bold; margin-bottom: 10px; }
-  select { width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #9ec9de; border-radius: 10px; font-size: 1rem; background: white; }
-  .total { font-weight: bold; margin-bottom: 10px; min-height: 1.4em; }
-  .btn { display: inline-block; background: #25d366; color: white; border: none; cursor: pointer; padding: 10px 16px; border-radius: 24px; font-weight: bold; font-size: 1rem; }
-  .address { max-width: 1000px; margin: 0 auto; padding: 0 20px 10px; text-align: center; }
-  .address input { width: 100%; max-width: 500px; padding: 12px; border: 1px solid #9ec9de; border-radius: 10px; font-size: 1rem; }
-  .delivery { max-width: 1000px; margin: 10px auto 30px; padding: 0 20px; text-align: center; line-height: 1.7; }
-  footer { background: #12344d; color: white; text-align: center; padding: 18px; }
-  footer a { color: #7fe3a3; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans Malayalam', sans-serif; background: #06182b; color: #eaf6ff; overflow-x: hidden; }
+  .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: linear-gradient(180deg, #06182b 0%, #0a3a52 100%); overflow: hidden; }
+  .hero h1 { font-size: clamp(48px, 12vw, 96px); color: #f5c451; animation: fadeUp 1.2s ease both; }
+  .hero p { font-size: clamp(18px, 4vw, 28px); margin: 12px 0 28px; animation: fadeUp 1.2s .3s ease both; }
+  .btn { display: inline-block; background: #f5c451; color: #06182b; font-weight: 700; padding: 16px 32px; border-radius: 40px; text-decoration: none; font-size: 18px; animation: pulse 2s infinite; }
+  .bubble { position: absolute; bottom: -40px; border-radius: 50%; background: rgba(255,255,255,.15); animation: rise linear infinite; }
+  .wave { position: absolute; bottom: 0; left: 0; width: 200%; height: 90px; background: repeating-linear-gradient(90deg, rgba(20,160,180,.35) 0 120px, rgba(20,160,180,.15) 120px 240px); border-radius: 50% 50% 0 0; animation: slide 8s linear infinite; }
+  section { padding: 56px 20px; max-width: 1100px; margin: 0 auto; }
+  h2 { text-align: center; color: #f5c451; font-size: 30px; margin-bottom: 8px; }
+  .date { text-align: center; opacity: .7; margin-bottom: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: #0c2a44; border-radius: 20px; overflow: hidden; border: 1px solid rgba(245,196,81,.2); opacity: 0; transform: translateY(40px); transition: all .7s ease; }
+  .card.show { opacity: 1; transform: none; }
+  .card:hover { box-shadow: 0 0 28px rgba(245,196,81,.35); transform: translateY(-6px); }
+  .card .img { height: 190px; overflow: hidden; }
+  .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .card:hover img { transform: scale(1.1); }
+  .card .info { padding: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .card .name { font-size: 22px; font-weight: 700; }
+  .card .price { color: #f5c451; font-size: 20px; font-weight: 700; }
+  .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: center; }
+  .info-strip div { background: #0c2a44; padding: 20px; border-radius: 16px; }
+  form { display: grid; gap: 14px; max-width: 520px; margin: 0 auto; }
+  input, textarea { padding: 14px; border-radius: 12px; border: none; font-size: 16px; font-family: inherit; }
+  button { background: #25d366; color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; }
+  footer { text-align: center; padding: 32px; opacity: .8; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(245,196,81,.6); } 50% { box-shadow: 0 0 0 16px rgba(245,196,81,0); } }
+  @keyframes rise { to { transform: translateY(-110vh); opacity: 0; } }
+  @keyframes slide { to { transform: translateX(-50%); } }
 </style>
 </head>
 <body>
 
-<header>
+<div class="hero" id="hero">
   <h1>നല്ല മീൻ</h1>
-  <p>ഫ്രഷ് മീൻ, വീട്ടുപടിക്കൽ | Guruvayoor</p>
-</header>
-
-<div class="info">ഇന്നത്തെ വില (Today's price) - ഓരോ ദിവസവും മാറും</div>
-
-<div class="address">
-  <p style="margin:14px 0 8px;">നിങ്ങളുടെ പേരും ഡെലിവറി അഡ്രസും ഇവിടെ എഴുതൂ:</p>
-  <input type="text" id="addr" placeholder="പേര്, സ്ഥലം, ലാൻഡ്മാർക്ക്">
+  <p>ഫ്രഷ് മീൻ, വീട്ടുപടിക്കൽ | ഗുരുവായൂർ</p>
+  <a class="btn" href="https://wa.me/918086064344">WhatsApp ഓർഡർ ചെയ്യൂ</a>
+  <div class="wave"></div>
 </div>
 
-<section class="grid" id="grid"></section>
-
-<section class="delivery">
-  <h2>ഡെലിവറി</h2>
-  <p>ഗുരുവായൂരും പരിസര പ്രദേശങ്ങളിലും ഡെലിവറി ഉണ്ട്.<br>
-  രാവിലെ 6 മുതൽ 10 വരെ.<br>
-  പേയ്മെന്റ്: ക്യാഷ് ഓൺ ഡെലിവറി അല്ലെങ്കിൽ Google Pay.</p>
+<section>
+  <h2>ഇന്നത്തെ വില</h2>
+  <p class="date" id="priceDate"></p>
+  <div class="grid" id="grid"></div>
 </section>
 
-<footer>
-  <p>നല്ല മീൻ, ഗുരുവായൂർ</p>
-  <p>WhatsApp: <a href="https://wa.me/918086064344">80860 64344</a></p>
-</footer>
+<section>
+  <h2>ഡെലിവറി</h2>
+  <div class="info-strip">
+    <div>രാവിലെ 6 മുതൽ 10 വരെ</div>
+    <div>ഗുരുവായൂരും പരിസര പ്രദേശങ്ങളിലും</div>
+    <div>ക്യാഷ് ഓൺ ഡെലിവറി അല്ലെങ്കിൽ Google Pay</div>
+  </div>
+</section>
 
+<section>
+  <h2>ഓർഡർ ചെയ്യൂ</h2>
+  <form id="orderForm">
+    <input id="cname" placeholder="നിങ്ങളുടെ പേര്" required>
+    <textarea id="caddr" rows="3" placeholder="ഡെലിവറി അഡ്രസ്" required></textarea>
+    <textarea id="corder" rows="3" placeholder="ഏത് മീൻ, എത്ര കിലോ" required></textarea>
+    <button type="submit">WhatsApp-ൽ ഓർഡർ അയക്കൂ</button>
+  </form>
+</section>
+
+<footer>നല്ല മീൻ, ഗുരുവായൂർ<br>WhatsApp: <a style="color:#f5c451" href="https://wa.me/918086064344">80860 64344</a></footer>
+
+<script src="prices.js"></script>
 <script>
-  var PHONE = "918086064344";
-
-  // To change a price or add a fish, edit this list.
-  // Each line: name, English name, price per kg, emoji
-  var fishes = [
-    { name: "ചാള", en: "Sardine", price: 160, emoji: "🐟" },
-    { name: "അയല", en: "Mackerel", price: 220, emoji: "🐟" },
-    { name: "നെയ്മീൻ", en: "Kingfish", price: 900, emoji: "🐠" },
-    { name: "ചെമ്മീൻ", en: "Prawns", price: 550, emoji: "🦐" },
-    { name: "കരിമീൻ", en: "Pearl spot", price: 600, emoji: "🐟" },
-    { name: "ചൂര", en: "Tuna", price: 320, emoji: "🐠" }
+  const FISH = [
+    { key: 'ayala', name: 'അയല', img: 'Screenshot_20261228_172642_Google.png' },
+    { key: 'mathi', name: 'മത്തി', img: 'Screenshot_20261228_172714_Google.png' },
+    { key: 'avoli', name: 'ആവോലി', img: 'Screenshot_20261228_172756_Google.png' },
+    { key: 'chemmeen', name: 'ചെമ്മീൻ', img: 'Screenshot_20261228_172828_Google.png' },
+    { key: 'neymeen', name: 'നെയ്മീൻ', img: 'Screenshot_20261228_172916_Google.png' },
+    { key: 'karimeen', name: 'കരിമീൻ', img: 'Screenshot_20261228_172952_Google.png' }
   ];
 
-  var weights = [
-    { v: 0.5, label: "അര കിലോ (0.5 kg)" },
-    { v: 1, label: "1 കിലോ" },
-    { v: 1.5, label: "ഒന്നര കിലോ (1.5 kg)" },
-    { v: 2, label: "2 കിലോ" },
-    { v: 3, label: "3 കിലോ" },
-    { v: 5, label: "5 കിലോ" }
-  ];
+  document.getElementById('priceDate').textContent = PRICE_DATE;
 
-  var grid = document.getElementById("grid");
-
-  fishes.forEach(function (f, i) {
-    var opts = weights.map(function (w) {
-      return '<option value="' + w.v + '"' + (w.v === 1 ? ' selected' : '') + '>' + w.label + '</option>';
-    }).join("");
-    var card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML =
-      '<div class="emoji">' + f.emoji + '</div>' +
-      '<h3>' + f.name + ' (' + f.en + ')</h3>' +
-      '<div class="price">₹' + f.price + ' / kg</div>' +
-      '<select id="w' + i + '">' + opts + '</select>' +
-      '<div class="total" id="t' + i + '"></div>' +
-      '<button class="btn" onclick="order(' + i + ')">WhatsApp-ൽ ഓർഡർ ചെയ്യൂ</button>';
+  const grid = document.getElementById('grid');
+  FISH.forEach(f => {
+    const p = PRICES[f.key];
+    const priceText = p > 0 ? '₹' + p + ' / കിലോ' : 'സ്റ്റോക്ക് ഇല്ല';
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<div class="img"><img src="' + f.img + '" alt="' + f.name + '"></div>' +
+      '<div class="info"><span class="name">' + f.name + '</span><span class="price">' + priceText + '</span></div>';
     grid.appendChild(card);
-    var sel = card.querySelector("select");
-    sel.addEventListener("change", function () { showTotal(i); });
-    showTotal(i);
   });
 
-  function showTotal(i) {
-    var kg = parseFloat(document.getElementById("w" + i).value);
-    document.getElementById("t" + i).textContent = "ആകെ: ₹" + Math.round(kg * fishes[i].price);
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.card').forEach(c => io.observe(c));
+
+  const hero = document.getElementById('hero');
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement('span');
+    b.className = 'bubble';
+    const s = 8 + Math.random() * 22;
+    b.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + Math.random() * 100 + '%;animation-duration:' + (6 + Math.random() * 8) + 's;animation-delay:' + Math.random() * 6 + 's';
+    hero.appendChild(b);
   }
 
-  function order(i) {
-    var f = fishes[i];
-    var sel = document.getElementById("w" + i);
-    var kg = parseFloat(sel.value);
-    var total = Math.round(kg * f.price);
-    var addr = document.getElementById("addr").value.trim();
-    var msg = "ഹലോ, എനിക്ക് " + kg + " കിലോ " + f.name + " (" + f.en + ") വേണം. ആകെ ₹" + total + ".";
-    if (addr) { msg += " പേര്/അഡ്രസ്: " + addr; }
-    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg), "_blank");
-  }
+  document.getElementById('orderForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const msg = 'പേര്: ' + cname.value + '\nഅഡ്രസ്: ' + caddr.value + '\nഓർഡർ: ' + corder.value;
+    window.open('https://wa.me/918086064344?text=' + encodeURIComponent(msg), '_blank');
+  });
 </script>
-
 </body>
 </html>

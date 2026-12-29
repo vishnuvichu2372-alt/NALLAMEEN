@@ -95,7 +95,13 @@
     card.className = 'card';
     card.innerHTML = '<div class="img"><img src="' + f.img + '" alt="' + f.name + '"></div>' +
       '<div class="info"><span class="name">' + f.name + '</span><span class="price">' + priceText + '</span></div>';
-    grid.appendChild(card);
+    if (p > 0) {
+  card.style.cursor = 'pointer';
+  card.onclick = function () {
+    window.open('https://wa.me/918086064344?text=' + encodeURIComponent(f.name + ' വേണം. എത്ര കിലോ: '), '_blank');
+  };
+}
+   grid.appendChild(card);
   });
 
   const io = new IntersectionObserver(entries => {

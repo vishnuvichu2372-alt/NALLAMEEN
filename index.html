@@ -31,6 +31,8 @@
   .info-strip div { background: #0c2a44; padding: 20px; border-radius: 16px; }
   form { display: grid; gap: 14px; max-width: 520px; margin: 0 auto; }
   input, textarea, select { padding: 14px; border-radius: 12px; border: none; font-size: 16px; font-family: inherit; }
+  .clean { display: flex; align-items: center; gap: 12px; background: #0c2a44; padding: 14px; border-radius: 12px; cursor: pointer; }
+  .clean input { width: 22px; height: 22px; padding: 0; }
   #summary { background: #0c2a44; padding: 16px; border-radius: 12px; white-space: pre-line; line-height: 1.7; }
   button { background: #25d366; color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; }
   footer { text-align: center; padding: 32px; opacity: .8; }
@@ -68,6 +70,7 @@
   <h2>നിങ്ങളുടെ ഓർഡർ</h2>
   <form id="orderForm">
     <div id="summary">മുകളിൽ മീനും അളവും തിരഞ്ഞെടുക്കൂ</div>
+    <label class="clean"><input type="checkbox" id="cleaning"> മീൻ വൃത്തിയാക്കി തരണം (കിലോയ്ക്ക് ₹20)</label>
     <input id="cname" placeholder="നിങ്ങളുടെ പേര്" required>
     <input id="cphone" type="tel" placeholder="ഫോൺ നമ്പർ" required>
     <textarea id="caddr" rows="3" placeholder="ഡെലിവറി അഡ്രസ്" required></textarea>
@@ -79,6 +82,7 @@
 
 <script src="prices.js"></script>
 <script>
+  const CLEAN_RATE = 20;
   const FISH = [
     { key: 'ayala', name: 'അയല', img: 'Screenshot_20261228-172642_Google.png' },
     { key: 'mathi', name: 'മത്തി', img: 'Screenshot_20261228-172714_Google.png' },
@@ -111,16 +115,24 @@
     grid.appendChild(card);
   });
 
+  document.getElementById('cleaning').onchange = update;
+
   function order() {
-    let lines = [], total = 0;
+    let lines = [], total = 0, kg = 0;
     FISH.forEach(f => {
       const sel = document.getElementById('q-' + f.key);
       if (sel && sel.value > 0) {
         const cost = Math.round(PRICES[f.key] * sel.value);
         total += cost;
+        kg += parseFloat(sel.value);
         lines.push(f.name + ' - ' + sel.options[sel.selectedIndex].text + ' - ₹' + cost);
       }
     });
+    if (lines.length && document.getElementById('cleaning').checked) {
+      const c = Math.round(kg * CLEAN_RATE);
+      total += c;
+      lines.push('വൃത്തിയാക്കൽ - ₹' + c);
+    }
     return { lines: lines, total: total };
   }
 

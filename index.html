@@ -19,17 +19,19 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
   .card { background: #0c2a44; border-radius: 20px; overflow: hidden; border: 1px solid rgba(245,196,81,.2); opacity: 0; transform: translateY(40px); transition: all .7s ease; }
   .card.show { opacity: 1; transform: none; }
-  .card:hover { box-shadow: 0 0 28px rgba(245,196,81,.35); transform: translateY(-6px); }
+  .card:hover { box-shadow: 0 0 28px rgba(245,196,81,.35); }
   .card .img { height: 190px; overflow: hidden; }
   .card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
   .card:hover img { transform: scale(1.1); }
   .card .info { padding: 16px; display: flex; justify-content: space-between; align-items: center; }
   .card .name { font-size: 22px; font-weight: 700; }
   .card .price { color: #f5c451; font-size: 20px; font-weight: 700; }
+  .qty { display: block; width: calc(100% - 32px); margin: 0 16px 16px; }
   .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: center; }
   .info-strip div { background: #0c2a44; padding: 20px; border-radius: 16px; }
   form { display: grid; gap: 14px; max-width: 520px; margin: 0 auto; }
-  input, textarea { padding: 14px; border-radius: 12px; border: none; font-size: 16px; font-family: inherit; }
+  input, textarea, select { padding: 14px; border-radius: 12px; border: none; font-size: 16px; font-family: inherit; }
+  #summary { background: #0c2a44; padding: 16px; border-radius: 12px; white-space: pre-line; line-height: 1.7; }
   button { background: #25d366; color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; }
   footer { text-align: center; padding: 32px; opacity: .8; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
@@ -43,7 +45,7 @@
 <div class="hero" id="hero">
   <h1>നല്ല മീൻ</h1>
   <p>ഫ്രഷ് മീൻ, വീട്ടുപടിക്കൽ | ഗുരുവായൂർ</p>
-  <a class="btn" href="https://wa.me/918086064344">WhatsApp ഓർഡർ ചെയ്യൂ</a>
+  <a class="btn" href="#grid">ഓർഡർ ചെയ്യൂ</a>
   <div class="wave"></div>
 </div>
 
@@ -63,11 +65,12 @@
 </section>
 
 <section>
-  <h2>ഓർഡർ ചെയ്യൂ</h2>
+  <h2>നിങ്ങളുടെ ഓർഡർ</h2>
   <form id="orderForm">
+    <div id="summary">മുകളിൽ മീനും അളവും തിരഞ്ഞെടുക്കൂ</div>
     <input id="cname" placeholder="നിങ്ങളുടെ പേര്" required>
+    <input id="cphone" type="tel" placeholder="ഫോൺ നമ്പർ" required>
     <textarea id="caddr" rows="3" placeholder="ഡെലിവറി അഡ്രസ്" required></textarea>
-    <textarea id="corder" rows="3" placeholder="ഏത് മീൻ, എത്ര കിലോ" required></textarea>
     <button type="submit">WhatsApp-ൽ ഓർഡർ അയക്കൂ</button>
   </form>
 </section>
@@ -77,13 +80,14 @@
 <script src="prices.js"></script>
 <script>
   const FISH = [
-  { key: 'ayala', name: 'അയല', img: 'Screenshot_20261228-172642_Google.png' },
-  { key: 'mathi', name: 'മത്തി', img: 'Screenshot_20261228-172714_Google.png' },
-  { key: 'avoli', name: 'ആവോലി', img: 'Screenshot_20261228-172756_Google.png' },
-  { key: 'chemmeen', name: 'ചെമ്മീൻ', img: 'Screenshot_20261228-172828_Google.png' },
-  { key: 'neymeen', name: 'നെയ്മീൻ', img: 'Screenshot_20261228-172916_Google.png' },
-  { key: 'karimeen', name: 'കരിമീൻ', img: 'Screenshot_20261228-172952_Google.png' }
-];
+    { key: 'ayala', name: 'അയല', img: 'Screenshot_20261228-172642_Google.png' },
+    { key: 'mathi', name: 'മത്തി', img: 'Screenshot_20261228-172714_Google.png' },
+    { key: 'avoli', name: 'ആവോലി', img: 'Screenshot_20261228-172756_Google.png' },
+    { key: 'chemmeen', name: 'ചെമ്മീൻ', img: 'Screenshot_20261228-172828_Google.png' },
+    { key: 'neymeen', name: 'നെയ്മീൻ', img: 'Screenshot_20261228-172916_Google.png' },
+    { key: 'karimeen', name: 'കരിമീൻ', img: 'Screenshot_20261228-172952_Google.png' }
+  ];
+  const QTY = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10];
 
   document.getElementById('priceDate').textContent = PRICE_DATE;
 
@@ -96,13 +100,37 @@
     card.innerHTML = '<div class="img"><img src="' + f.img + '" alt="' + f.name + '"></div>' +
       '<div class="info"><span class="name">' + f.name + '</span><span class="price">' + priceText + '</span></div>';
     if (p > 0) {
-  card.style.cursor = 'pointer';
-  card.onclick = function () {
-    window.open('https://wa.me/918086064344?text=' + encodeURIComponent(f.name + ' വേണം. എത്ര കിലോ: '), '_blank');
-  };
-}
-   grid.appendChild(card);
+      const sel = document.createElement('select');
+      sel.className = 'qty';
+      sel.id = 'q-' + f.key;
+      sel.add(new Option('അളവ് തിരഞ്ഞെടുക്കൂ', 0));
+      QTY.forEach(q => sel.add(new Option(q === 0.5 ? '500 ഗ്രാം' : q + ' കിലോ', q)));
+      sel.onchange = update;
+      card.appendChild(sel);
+    }
+    grid.appendChild(card);
   });
+
+  function order() {
+    let lines = [], total = 0;
+    FISH.forEach(f => {
+      const sel = document.getElementById('q-' + f.key);
+      if (sel && sel.value > 0) {
+        const cost = Math.round(PRICES[f.key] * sel.value);
+        total += cost;
+        lines.push(f.name + ' - ' + sel.options[sel.selectedIndex].text + ' - ₹' + cost);
+      }
+    });
+    return { lines: lines, total: total };
+  }
+
+  function update() {
+    const o = order();
+    document.getElementById('summary').textContent = o.lines.length
+      ? o.lines.join('\n') + '\nആകെ: ₹' + o.total
+      : 'മുകളിൽ മീനും അളവും തിരഞ്ഞെടുക്കൂ';
+  }
+  update();
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
@@ -120,7 +148,10 @@
 
   document.getElementById('orderForm').addEventListener('submit', e => {
     e.preventDefault();
-    const msg = 'പേര്: ' + cname.value + '\nഅഡ്രസ്: ' + caddr.value + '\nഓർഡർ: ' + corder.value;
+    const o = order();
+    if (!o.lines.length) { alert('ആദ്യം മീനും അളവും തിരഞ്ഞെടുക്കൂ'); return; }
+    const msg = 'നല്ല മീൻ ഓർഡർ\n' + o.lines.join('\n') + '\nആകെ: ₹' + o.total +
+      '\n\nപേര്: ' + cname.value + '\nഫോൺ: ' + cphone.value + '\nഅഡ്രസ്: ' + caddr.value;
     window.open('https://wa.me/918086064344?text=' + encodeURIComponent(msg), '_blank');
   });
 </script>
